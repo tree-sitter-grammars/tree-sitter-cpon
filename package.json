@@ -2,51 +2,55 @@
   "name": "tree-sitter-cpon",
   "version": "1.0.0",
   "description": "ChainPack Object Notation (CPON) grammar for tree-sitter",
-  "main": "bindings/node",
-  "keywords": [
-    "parsing",
-    "lexer",
-    "CPON",
-    "ChainPack Object Notation"
-  ],
-  "author": "Fanda Vacek <fvacek@elektroline.cz>",
-  "contributors": [
-    "Amaan Qureshi <amaanq12@gmail.com>"
-  ],
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/amaanq/tree-sitter-cpon/issues"
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tree-sitter-grammars/tree-sitter-cpon.git"
   },
-  "homepage": "https://github.com/amaanq/tree-sitter-cpon#readme",
+  "license": "MIT",
+  "author": {
+    "name": "Fanda Vacek",
+    "email": "fvacek@elektroline.cz"
+  },
+  "main": "bindings/node",
+  "types": "bindings/node",
+  "keywords": [
+    "incremental",
+    "parsing",
+    "tree-sitter",
+    "cpon"
+  ],
+  "files": [
+    "grammar.js",
+    "tree-sitter.json",
+    "binding.gyp",
+    "prebuilds/**",
+    "bindings/node/*",
+    "queries/*",
+    "src/**",
+    "*.wasm"
+  ],
   "dependencies": {
-    "nan": "^2.14.0"
+    "node-addon-api": "^8.5.0",
+    "node-gyp-build": "^4.8.4"
   },
   "devDependencies": {
-    "eslint": "^8.40.0",
-    "eslint-config-google": "^0.14.0",
-    "tree-sitter-cli": "^0.20.8"
+    "prebuildify": "^6.0.1",
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.3"
   },
-  "repository": "https://github.com/amaanq/tree-sitter-cpon",
-  "scripts": {
-    "build": "tree-sitter generate && node-gyp build",
-    "test": "tree-sitter test && script/parse-examples",
-    "parse": "tree-sitter parse",
-    "test-windows": "tree-sitter test",
-    "lint": "eslint grammar.js"
+  "peerDependencies": {
+    "tree-sitter": "^0.25.0"
   },
-  "tree-sitter": [
-    {
-      "scope": "source.cpon",
-	  "injection-regex": "cpon",
-      "file-types": [
-        "cpon"
-      ],
-      "highlights": [
-        "queries/highlights.scm"
-      ],
-      "indents": [
-        "queries/indents.scm"
-      ]
+  "peerDependenciesMeta": {
+    "tree-sitter": {
+      "optional": true
     }
-  ]
+  },
+  "scripts": {
+    "install": "node-gyp-build",
+    "prestart": "tree-sitter build --wasm",
+    "start": "tree-sitter playground",
+    "test": "node --test bindings/node/*_test.js"
+  }
 }

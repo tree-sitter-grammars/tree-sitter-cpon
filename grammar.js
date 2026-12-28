@@ -7,13 +7,10 @@
  * @see {@link https://github.com/silicon-heaven/libshv/wiki/cpon|additional info}
  */
 
-/* eslint-disable arrow-parens */
-/* eslint-disable camelcase */
-/* eslint-disable-next-line spaced-comment */
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-module.exports = grammar({
+export default grammar({
   name: 'cpon',
 
   extras: $ => [
@@ -127,7 +124,6 @@ module.exports = grammar({
     datetime: _ => seq(
       'd',
       '"',
-      // eslint-disable-next-line max-len
       /(\d{4})-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])T(0[0-9]|1[0-9]|2[0123]):([012345][0-9]):([012345][0-9])(\.\d{3})?(Z|[+-](0[1-9]|1[012])([012345][0-9])?)?/,
       '"',
     ),
