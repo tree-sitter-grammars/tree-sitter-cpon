@@ -1,6 +1,5 @@
 ; Literals
 
-(string) @string
 (escape_sequence) @string.escape
 
 (hex_blob
@@ -15,11 +14,14 @@
   "d" @character.special
   (_) @string.special)
 
-(_ key: (_) @label)
-
 (number) @number
 
 (float) @float
+
+(_
+  key: (_) @label)
+
+(string) @string
 
 (boolean) @boolean
 
@@ -43,7 +45,7 @@
 
 ; Comments
 
-(comment) @comment @spell
+(comment) @spell @comment
 
 ; Errors
 
